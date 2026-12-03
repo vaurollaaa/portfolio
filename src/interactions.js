@@ -15,7 +15,7 @@ export function initKitchen(){
   /* ---- toast / fx ---- */
   var toast=$('#toast'),tt;
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600)}
-  $('#cvBtn').addEventListener('click',function(){say('CV link coming soon. Add your PDF to the site and point this button at it.')});
+  $('#cvBtn').addEventListener('click',function(){say('My CV will be available soon. Connect with me on LinkedIn in the meantime.')});
   function fx(src,x,y,size,frames,dur){
     if(reduce)return;var i=document.createElement('img');i.src=src;i.alt='';i.className='fx';
     i.style.cssText+='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:auto';

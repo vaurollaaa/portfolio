@@ -102,16 +102,19 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 .tod button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center}
 .tod button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
 @media(max-width:899px){
-  .hero{display:flex;flex-direction:column}
+  .hero{display:flex;flex-direction:column;min-height:calc(100vh - 67px);min-height:calc(100svh - 67px)}
+  .scene-wrap{order:0;height:clamp(250px,60vw,420px)}
+  .hero-head{order:1}
+  .hero-sub{order:2}
   .hero-head,.hero-sub{position:static;width:auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
-  .hero-head{padding-top:36px}
+  .hero-head{padding-top:30px}
   .hero-sub{padding-top:14px;padding-bottom:18px}
-  .hero h1{font-size:clamp(40px,12vw,60px)}
+  .hero h1{font-size:clamp(38px,10vw,56px)}
   .kick{font-size:24px}
   .hero-sub p{font-size:16px}
   .hero .btn{font-size:15px;min-height:46px}
-  .scene{width:200%;margin-left:-58%}
-  .hint{display:none}
+  .scene{position:absolute;left:-37%;top:50%;width:160%;margin-left:0;transform:translateY(-50%)}
+  .hint{font-size:16px;padding:3px 10px;top:calc(330*var(--u));left:calc(570*var(--u))}
   .tod{bottom:8px}
 }
 
