@@ -1,0 +1,51 @@
+<!-- ================= HERO: the kitchen ================= -->
+<section class="hero" id="home" data-time="day" data-pose="wave" data-say="Hi! Open the recipe book to start.">
+  <div class="scene-wrap">
+    <div class="scene" id="scene">
+      <img class="layer z1 pl" src="/assets/hero-1-wall.svg" alt="">
+      <img class="layer z2 pl" src="/assets/hero-4-shelf.svg" alt="">
+      <img class="layer z3" src="/assets/hero-5-counter.svg" alt="">
+      <img class="steam" src="/assets/steam.svg" alt="">
+
+      <div class="p whisk" style="--x:490;--y:466;--w:150"><img src="/assets/whisk.svg" alt=""></div>
+      <button class="bookbtn" id="bookBtn" aria-label="Open the recipe book">
+        <span class="sh"></span>
+        <span class="cv"><span class="sp"></span><span class="in">
+          <span class="t1">recipes &amp; experiments</span>
+          <svg viewBox="0 0 120 200" fill="none" stroke="#FBF3E4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="50" y="4" width="20" height="62" rx="10" fill="#FBF3E4"/><path d="M60 70C20 92 20 170 60 195C100 170 100 92 60 70Z"/><path d="M60 70C42 96 42 168 60 195"/><path d="M60 70C78 96 78 168 60 195"/></svg>
+          <span class="t2">Olla's<br>Recipe Book</span>
+        </span></span>
+      </button>
+      <div class="p jarp" style="--x:800;--y:432;--w:176"><img src="/assets/jar.svg" alt=""></div>
+      <div class="p cup" style="--x:988;--y:432;--w:176"><img src="/assets/cupcake.svg" alt=""></div>
+      <div class="p cook" style="--x:1190;--y:475;--w:150"><img src="/assets/cookie.svg" alt=""></div>
+      <div class="hint" aria-hidden="true">click the book!</div>
+
+      <div class="tint"></div>
+      <img class="layer z6 pl" id="winImg" src="/assets/hero-2-window.svg" alt="">
+      <img class="layer z7 pl rays dayonly" id="lightImg" src="/assets/hero-3-light.svg" alt="">
+      <img class="glow nightonly" src="/assets/lamp-glow.svg" alt="">
+      <img class="lamp nightonly" src="/assets/lamp.svg" alt="">
+      <div id="motes"></div>
+    </div>
+  </div>
+
+  <div class="hero-head">
+    <div class="kick">Hi, I'm Olla</div>
+    <h1>Ideas are better when made.</h1>
+  </div>
+  <div class="hero-sub">
+    <p>I'm Vaurolla Azzahra, an Informatics student at Universitas Multimedia Nusantara. I design and build interfaces and apps that feel good to use, one small iteration at a time.</p>
+    <div class="row">
+      <button class="btn dark" id="openBook">Open the recipe book <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg></button>
+      <button class="btn light" id="cvBtn">Download CV</button>
+    </div>
+  </div>
+
+  <div class="tod" role="group" aria-label="Time of day in the kitchen">
+    <button data-t="day" aria-label="Morning" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    <button data-t="sunset" aria-label="Sunset" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 17a7 7 0 0114 0M2 20h20M12 6v3M4.5 10.5L6.5 12M19.5 10.5L17.5 12"/></svg></button>
+    <button data-t="night" aria-label="Night" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+  </div>
+</section>
+

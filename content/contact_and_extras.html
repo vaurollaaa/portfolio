@@ -1,0 +1,74 @@
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" data-pose="wave" data-say="Ring the bell!">
+  <div class="ct stage">
+    <img class="ly-top" src="/assets/contact-lights.svg" alt="">
+    <img class="ly-top ly-win" src="/assets/contact-2-shopwindow.svg" alt="">
+    <img class="ly-bot" src="/assets/contact-counter.svg" alt="">
+    <div class="open-sign" aria-hidden="true">OPEN</div>
+    <div class="ct-content wrap">
+      <div class="eyebrow">The last page</div>
+      <h2>Have an idea we can cook up?</h2>
+      <p>I'm open to conversations about technology, data, AI, and collaboration. Thanks for flipping through my book.</p>
+      <div class="links2">
+        <a class="l2" href="https://github.com/vaurollaaa" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>@vaurollaaa ↗</small></a>
+        <div class="l2"><span>LinkedIn</span><small>link coming soon</small></div>
+      </div>
+      <div class="ticket" id="ticket" aria-live="polite"></div>
+      <button class="bellbtn" id="bell" aria-label="Ring the bell"><img src="/assets/bell.svg" alt=""></button>
+      <div class="bellsay" id="bellsay" aria-hidden="true">ring the bell!</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap"><span class="hand">Thanks for stopping by my little kitchen.</span><span>© <span id="yr"></span> Vaurolla Azzahra</span></div></footer>
+
+<!-- fixed helpers -->
+<div class="fixed-ui dough" aria-hidden="true"><img id="doughImg" src="/assets/dough-bowl-1.svg" alt=""><span class="lab" id="doughLab">0%</span></div>
+<div class="fixed-ui mascot">
+  <div class="bubble" id="bubble"><img src="/assets/bubble.svg" alt=""><span id="bubbleTxt"></span></div>
+  <button class="mbtn" id="mascot" aria-label="Egg mascot. Click it."><img id="mascotImg" src="/assets/mascot-egg-wave.svg" alt=""></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- book overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Table of contents" hidden>
+  <button class="xbtn" id="bkClose" aria-label="Close">×</button>
+  <div class="bk" id="bk">
+    <div class="bk-right">
+      <h3>Table of contents</h3>
+      <ol>
+        <li><a href="#story">The story <span>Chapter 1</span></a></li>
+        <li><a href="#recipes">The projects <span>Chapter 2</span></a></li>
+        <li><a href="#pantry">The skills <span>Chapter 3</span></a></li>
+        <li><a href="#journey">Achievements &amp; experience <span>Chapter 4</span></a></li>
+        <li><a href="#contact">Say hello <span>Last page</span></a></li>
+      </ol>
+    </div>
+    <div class="leaf">
+      <div class="face front"><div class="fi">
+        <span class="a">recipes &amp; experiments</span>
+        <svg viewBox="0 0 120 200" fill="none" stroke="#FBF3E4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="50" y="4" width="20" height="62" rx="10" fill="#FBF3E4"/><path d="M60 70C20 92 20 170 60 195C100 170 100 92 60 70Z"/><path d="M60 70C42 96 42 168 60 195"/><path d="M60 70C78 96 78 168 60 195"/></svg>
+        <span class="b">Olla's<br>Recipe Book</span>
+        <span class="c">Frontend · Mobile · Creativity</span>
+      </div></div>
+      <div class="face back">
+        <span class="w">Welcome to my kitchen</span>
+        <img src="/assets/mascot-egg-wave.svg" alt="">
+        <small>Informatics · UMN · Software Eng.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- project modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="panel">
+    <button class="xbtn" id="mClose" aria-label="Close" style="position:absolute;top:14px;right:14px">×</button>
+    <div class="eyebrow" id="mEyebrow"></div>
+    <h2 id="mTitle"></h2>
+    <p id="mIntro"></p>
+    <div id="mBody"></div>
+  </div>
+</div>
+
