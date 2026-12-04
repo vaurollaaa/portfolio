@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 .tod button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
 @media(max-width:899px){
   .hero{display:flex;flex-direction:column;min-height:calc(100vh - 67px);min-height:calc(100svh - 67px)}
-  .scene-wrap{order:0;height:clamp(250px,60vw,420px)}
+  .scene-wrap{order:0;height:clamp(290px,76vw,460px)}
   .hero-head{order:1}
   .hero-sub{order:2}
   .hero-head,.hero-sub{position:static;width:auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
@@ -113,7 +113,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
   .kick{font-size:24px}
   .hero-sub p{font-size:16px}
   .hero .btn{font-size:15px;min-height:46px}
-  .scene{position:absolute;left:-37%;top:50%;width:160%;margin-left:0;transform:translateY(-50%)}
+  .scene{position:absolute;left:-37%;top:0;width:160%;margin-left:0}
   .hint{font-size:16px;padding:3px 10px;top:calc(330*var(--u));left:calc(570*var(--u))}
   .tod{bottom:8px}
 }
@@ -147,7 +147,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
   .st{padding:96px 0 160px}
   .st .rail{display:block}
   .st-photo{display:flex;justify-content:center;margin-bottom:34px}
-  .pb,.ly-frames{display:none}
+  .ly-frames{display:none}
 }
 
 /* ---------- recipes ---------- */
@@ -182,7 +182,6 @@ h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 @media(max-width:899px){
   .cards{grid-template-columns:minmax(0,1fr)}
   .rc .wrap{padding-top:120px;padding-bottom:90px}
-  .rc .pb{display:none}
 }
 
 /* ---------- pantry ---------- */
@@ -379,4 +378,28 @@ a.l2:hover{color:#FFB3B9}
   .bk ol a{font-size:15px;padding:6px 0}
   .bk ol a span{display:none}
   .bk h3{font-size:24px}
+}
+
+/* ---------- phone hero: text sits on a recipe card pinned to the counter ---------- */
+@media(max-width:899px){
+  .hero,.hero[data-time=sunset],.hero[data-time=night]{background:#9DB38A}
+  .hero[data-time=night]{background:#5E7A68}
+  .hero-card{order:1;position:relative;z-index:25;margin:-4px max(16px,env(safe-area-inset-left,0px)) 30px;background:var(--paper);border:4px solid var(--ink);border-radius:14px;box-shadow:7px 7px 0 var(--ink);transform:rotate(-.8deg);padding:20px 4px 6px}
+  .hero-card::before{content:"";position:absolute;left:50%;top:-13px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+  .hero-head,.hero-sub{padding-left:16px;padding-right:16px}
+  .hero-head{padding-top:6px}
+  .hero-sub{padding-bottom:16px}
+  .hero[data-time=night] .kick{color:var(--jam)}
+  .hero[data-time=night] h1{color:var(--ink)}
+  .hero[data-time=night] .hero-sub p{color:var(--ink2)}
+  .hero[data-time=night] .btn.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .hero[data-time=night] .btn.light{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+  .tod{top:10px;bottom:auto;right:10px;transform:scale(.82);transform-origin:top right}
+}
+/* ---------- phone: keep the props on the table / counter ---------- */
+@media(max-width:899px){
+  .pb{width:calc(var(--w)*var(--u)*1.45)}
+  .st .pb{bottom:calc(var(--b)*var(--u)*.95)}
+  .rc{padding-bottom:70px}
+  .rc .pb[src*="tray"]{left:auto;right:12px}
 }
