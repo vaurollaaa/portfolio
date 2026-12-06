@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL || "http://localhost:3000"), // Netlify sets URL automatically
-  title: "Olla's Recipe Book | Vaurolla Azzahra",
-  description:
-    "Portfolio of Vaurolla Azzahra, Informatics student at Universitas Multimedia Nusantara, building frontend and mobile experiences.",
+  title: "Vaurolla Azzahra | Full-Stack, Mobile & Data/AI Portfolio",
+description:
+  "Portfolio of Vaurolla Azzahra, an Informatics student at UMN building full-stack web apps, Android apps, and data & AI projects.",
   icons: { icon: "/assets/favicon.svg" },
   openGraph: {
     title: "Olla's Recipe Book | Vaurolla Azzahra",

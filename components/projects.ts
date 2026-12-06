@@ -19,7 +19,7 @@ export function renderCards(): string {
     const cats = p.cats.map((k: string) => CATEGORIES.find((c: any) => c.key === k)?.label).filter(Boolean).join(" · ");
     const metrics = (p.results || []).slice(0, 2).map((r: any) => `<div class="metric"><b>${esc(r.v)}</b><span>${esc(r.l)}</span></div>`).join("");
     const tags = (p.stack || []).slice(0, 5).map((t: string) => `<span class="pill">${esc(t)}</span>`).join("");
-    const foot = p.status ? esc(p.status) : p.links && p.links.github ? "Open source on GitHub" : "";
+    const foot = p.status ? esc(p.status) : p.links && p.links.github ? "GitHub repository" : "";
     return `<article class="card rv" data-cats="${p.cats.join(" ")}">
       <span class="pin"></span>
       <div class="top"><span>Recipe No. ${String(i + 1).padStart(2, "0")}</span><span>${esc(cats)}</span></div>
@@ -27,7 +27,7 @@ export function renderCards(): string {
       <p>${esc(p.tagline)}</p>
       ${metrics ? `<div class="metrics">${metrics}</div>` : ""}
       <div class="tags">${tags}</div>
-      <div class="bot"><span>${foot}</span><button class="btn dark" data-project="${esc(p.id)}">Open case study</button></div>
+      <div class="bot"><span>${foot}</span><button class="btn dark" data-project="${esc(p.id)}">View project details</button></div>
     </article>`;
   }).join("\n");
 }

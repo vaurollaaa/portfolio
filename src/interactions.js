@@ -16,6 +16,7 @@ export function initKitchen(){
   var toast=$('#toast'),tt;
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600)}
   $('#cvBtn').addEventListener('click',function(){say('CV link coming soon. Add your PDF to the site and point this button at it.')});
+  $('#cvTop').addEventListener('click',function(){$('#cvBtn').click()});
   function fx(src,x,y,size,frames,dur){
     if(reduce)return;var i=document.createElement('img');i.src=src;i.alt='';i.className='fx';
     i.style.cssText+='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:auto';
@@ -64,14 +65,39 @@ export function initKitchen(){
     m.innerHTML=html;
   }
 
+  /* ---- book sounds (synthesized, no audio files) ---- */
+  var bac=null;
+  function bookCtx(){bac=bac||new (window.AudioContext||window.webkitAudioContext)();if(bac.state==='suspended')bac.resume();return bac}
+  function paperNoise(c,dur){var n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+  function swish(c,t,dur,f0,f1,vol){
+    var s=c.createBufferSource();s.buffer=paperNoise(c,dur);
+    var bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;
+    bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    var g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(bp);bp.connect(g);g.connect(c.destination);s.start(t);s.stop(t+dur);
+  }
+  function thump(c,t,vol){
+    var o=c.createOscillator(),g=c.createGain();o.type='sine';
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.18);
+  }
+  function bookOpenSound(){try{var c=bookCtx(),t=c.currentTime;
+    thump(c,t,.35);swish(c,t+.02,.2,500,1800,.22);      /* cover lifts */
+    swish(c,t+.34,.45,900,3500,.3);swish(c,t+.5,.14,2500,5200,.14); /* pages fan open */
+  }catch(e){}}
+  function bookCloseSound(){try{var c=bookCtx(),t=c.currentTime;
+    swish(c,t,.22,3200,700,.2);thump(c,t+.17,.32);
+  }catch(e){}}
+
   /* ---- book overlay ---- */
   var ov=$('#overlay'),lastFocus=null,openT=0;
   function openBook(){
-    lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow='hidden';ov.classList.remove('open');
+    lastFocus=document.activeElement;bookOpenSound();ov.hidden=false;document.body.style.overflow='hidden';ov.classList.remove('open');
     void ov.offsetWidth;clearTimeout(openT);openT=setTimeout(function(){ov.classList.add('open')},reduce?0:350);
     $('#bkClose').focus();
   }
-  function closeBook(){ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus}
+  function closeBook(){bookCloseSound();ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
   $('#bookBtn').addEventListener('click',openBook);$('#openBook').addEventListener('click',openBook);
   $('#bkClose').addEventListener('click',closeBook);
   ov.addEventListener('click',function(e){if(e.target===ov)closeBook()});
@@ -150,7 +176,6 @@ export function initKitchen(){
   var secs=$$('main > section'),firstSeen=true;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){
-      en.target.classList.toggle('in-view',en.isIntersecting);
       if(!en.isIntersecting)return;var s=en.target;
       $$('#links a').forEach(function(a){a.classList.toggle('on',a.dataset.s===s.id)});
       cur=s.dataset.pose||'wave';
