@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { PROJECTS, SKILLS } from "./data";
+import { CATEGORIES, PROJECTS, SKILLS } from "./data";
 
 export function initKitchen(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -15,7 +15,7 @@ export function initKitchen(){
   /* ---- toast / fx ---- */
   var toast=$('#toast'),tt;
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600)}
-  $('#cvBtn').addEventListener('click',function(){say('My CV will be available soon. Connect with me on LinkedIn in the meantime.')});
+  $('#cvBtn').addEventListener('click',function(){say('CV link coming soon. Add your PDF to the site and point this button at it.')});
   function fx(src,x,y,size,frames,dur){
     if(reduce)return;var i=document.createElement('img');i.src=src;i.alt='';i.className='fx';
     i.style.cssText+='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:auto';
@@ -71,7 +71,7 @@ export function initKitchen(){
     void ov.offsetWidth;clearTimeout(openT);openT=setTimeout(function(){ov.classList.add('open')},reduce?0:350);
     $('#bkClose').focus();
   }
-  function closeBook(){ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function closeBook(){ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus}
   $('#bookBtn').addEventListener('click',openBook);$('#openBook').addEventListener('click',openBook);
   $('#bkClose').addEventListener('click',closeBook);
   ov.addEventListener('click',function(e){if(e.target===ov)closeBook()});
@@ -79,17 +79,42 @@ export function initKitchen(){
 
   /* ---- project modal ---- */
   var data=PROJECTS;
+  var catLabel={};CATEGORIES.forEach(function(c){catLabel[c.key]=c.label});
 
   var modal=$('#modal'),mLast=null;
-  function openProject(k){
-    var p=data[k];if(!p)return;mLast=document.activeElement;
-    $('#mEyebrow').textContent=p.e;$('#mTitle').textContent=p.t;$('#mIntro').textContent=p.i;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function sec(body,title,node){var w=el('section','cs');w.appendChild(el('h4',null,title));w.appendChild(node);body.appendChild(w)}
+  function list(items){var ul=el('ul');items.forEach(function(x){ul.appendChild(el('li',null,x))});return ul}
+  function openProject(id){
+    var p=data.filter(function(x){return x.id===id})[0];if(!p)return;mLast=document.activeElement;
+    $('#mEyebrow').textContent=p.cats.map(function(k){return catLabel[k]}).join(' \u00b7 ');
+    $('#mTitle').textContent=p.title;$('#mIntro').textContent=p.tagline;
     var b=$('#mBody');b.innerHTML='';
-    p.s.forEach(function(sec){var h4=document.createElement('h4');h4.textContent=sec[0];b.appendChild(h4);var ul=document.createElement('ul');sec[1].forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});b.appendChild(ul)});
-    if(p.r){var a=document.createElement('a');a.className='btn dark';a.href=p.r;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open GitHub repository';b.appendChild(a)}
-    modal.hidden=false;document.body.style.overflow='hidden';$('#mClose').focus();
+    var badges=[p.role,p.duration,p.team,p.status].filter(Boolean);
+    if(badges.length){var bd=el('div','badges');badges.forEach(function(x){bd.appendChild(el('span','badge',x))});b.appendChild(bd)}
+    if(p.problem)sec(b,'The problem',el('p',null,p.problem));
+    if(p.solution)sec(b,'The solution',el('p',null,p.solution));
+    if(p.flow&&p.flow.length){var ol=el('ol','flow');p.flow.forEach(function(x){ol.appendChild(el('li',null,x))});sec(b,'Architecture & flow',ol)}
+    if(p.image){var im=el('img','shot');im.src=p.image;im.alt=p.title+' diagram';im.loading='lazy';b.appendChild(im)}
+    if(p.results&&p.results.length){var m=el('div','metrics');p.results.forEach(function(r){var d=el('div','metric');d.appendChild(el('b',null,r.v));d.appendChild(el('span',null,r.l));m.appendChild(d)});sec(b,'Results',m)}
+    if(p.highlights&&p.highlights.length)sec(b,'Highlights',list(p.highlights));
+    if(p.contribution&&p.contribution.length)sec(b,'My contribution',list(p.contribution));
+    if(p.stack&&p.stack.length){var t=el('div','tags');p.stack.forEach(function(x){t.appendChild(el('span','pill',x))});sec(b,'Tech stack',t)}
+    var L=p.links||{};if(L.github||L.demo){var row=el('div','links-row');
+      if(L.github){var a=el('a','btn dark','View on GitHub');a.href=L.github;a.target='_blank';a.rel='noopener noreferrer';row.appendChild(a)}
+      if(L.demo){var d2=el('a','btn','Live demo');d2.href=L.demo;d2.target='_blank';d2.rel='noopener noreferrer';row.appendChild(d2)}
+      b.appendChild(row)}
+    modal.hidden=false;document.body.style.overflow='hidden';$('#mClose').focus();$('.panel',modal).scrollTop=0;
   }
   function closeModal(){modal.hidden=true;document.body.style.overflow='';if(mLast&&mLast.focus)mLast.focus()}
+  /* ---- project filters ---- */
+  var chips=$$('.chip'),cards=$$('#cards .card'),noMatch=$('#noMatch');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.f,shown=0;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    cards.forEach(function(card){var ok=f==='all'||card.dataset.cats.split(' ').indexOf(f)>-1;card.hidden=!ok;if(ok)shown++});
+    if(noMatch)noMatch.hidden=shown>0;
+  })});
   $$('[data-project]').forEach(function(b){b.addEventListener('click',function(){openProject(b.dataset.project)})});
   $('#mClose').addEventListener('click',closeModal);
   modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
@@ -125,6 +150,7 @@ export function initKitchen(){
   var secs=$$('main > section'),firstSeen=true;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){
+      en.target.classList.toggle('in-view',en.isIntersecting);
       if(!en.isIntersecting)return;var s=en.target;
       $$('#links a').forEach(function(a){a.classList.toggle('on',a.dataset.s===s.id)});
       cur=s.dataset.pose||'wave';
@@ -136,6 +162,16 @@ export function initKitchen(){
   /* ---- reveals ---- */
   var rio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}})},{threshold:.12});
   $$('.rv').forEach(function(el){rio.observe(el)});
+
+  /* ---- counter props slide in (watch the counter itself: a prop parked off-screen never "intersects") ---- */
+  var counter=$('#recipes .ly-bot');
+  if(counter){
+    var sio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
+      $$('#recipes .slide-l, #recipes .slide-r').forEach(function(el){el.classList.add('in')});
+      sio.disconnect();
+    }})},{threshold:.25});
+    sio.observe(counter);
+  }
 
   /* ---- scroll: dough progress + oven timer ---- */
   var dImg=$('#doughImg'),dLab=$('#doughLab'),oven=$('#ovenCol'),oSay=$('#ovenSay'),jn=$('#journey'),lastStage='';
