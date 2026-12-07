@@ -3,13 +3,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL || "http://localhost:3000"), // Netlify sets URL automatically
-  title: "Vaurolla Azzahra | Full-Stack, Mobile & Data/AI Portfolio",
+  title: "Vaurolla Azzahra | Full-Stack, Mobile, Data/AI & Game Portfolio",
 description:
-  "Portfolio of Vaurolla Azzahra, an Informatics student at UMN building full-stack web apps, Android apps, and data & AI projects.",
+  "Portfolio of Vaurolla Azzahra, an Informatics student at UMN building full-stack web apps, Android apps, data & AI projects, and games.",
   icons: { icon: "/assets/favicon.svg" },
   openGraph: {
     title: "Olla's Recipe Book | Vaurolla Azzahra",
-    description: "Frontend, mobile and software engineering portfolio.",
+    description: "Full-stack web, Android, data & AI, and game projects.",
     images: ["/og-image.png"],
   },
 };

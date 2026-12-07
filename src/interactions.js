@@ -15,7 +15,13 @@ export function initKitchen(){
   /* ---- toast / fx ---- */
   var toast=$('#toast'),tt;
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600)}
-  $('#cvBtn').addEventListener('click',function(){say('CV link coming soon. Add your PDF to the site and point this button at it.')});
+  $('#cvBtn')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const a = document.createElement('a');
+  a.href = '/Vaurolla_Azzahra_CV.pdf';
+  a.download = 'Vaurolla_Azzahra_CV.pdf';
+  document.body.appendChild(a); a.click(); a.remove();
+});
   $('#cvTop').addEventListener('click',function(){$('#cvBtn').click()});
   function fx(src,x,y,size,frames,dur){
     if(reduce)return;var i=document.createElement('img');i.src=src;i.alt='';i.className='fx';

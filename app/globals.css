@@ -614,3 +614,56 @@ a.l2:hover{color:#FFB3B9}
 /* polaroid dengan foto asli: bingkai lebih tinggi, fokus ke wajah */
 .polaroid .ph{aspect-ratio:340/380}
 .polaroid .ph img{object-position:center 22%}
+
+/* ---- skills: fifth jar (Game Dev) ---- */
+.jars{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.jarbtn[data-k=game] .jlabel{background:#FFD9B8}
+.jlabel{font-size:clamp(15px,1.45vw,20px)}
+@media(max-width:760px){
+  .jars{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .jarbtn:last-child{grid-column:1/-1;width:50%;justify-self:center}
+}
+
+/* ---------- hero: readable card + highlights ---------- */
+.hero-sub{
+  width:calc(440*var(--u));top:calc(404*var(--u));
+  background:rgba(255,253,247,.96);
+  border:3px solid var(--ink);border-radius:18px;
+  padding:max(12px,calc(14*var(--u))) max(14px,calc(16*var(--u)));
+  box-shadow:6px 6px 0 var(--ink);
+}
+.hero-sub p{color:var(--ink);margin-bottom:calc(12*var(--u))}
+.hero-sub p b{color:var(--jam)}
+.hero .mark{
+  background:linear-gradient(transparent 62%,var(--butter) 62% 92%,transparent 92%);
+  padding:0 .08em;
+}
+.open-pill{
+  display:inline-flex;align-items:center;gap:8px;margin-top:calc(14*var(--u));
+  font:700 max(13px,calc(15*var(--u)))/1 var(--body);color:var(--ink);
+  background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;
+  padding:7px 14px 7px 12px;box-shadow:3px 3px 0 var(--ink);
+}
+.open-pill i{width:10px;height:10px;border-radius:50%;background:#4FA36A;box-shadow:0 0 0 0 rgba(79,163,106,.6);animation:openpulse 2s infinite}
+@keyframes openpulse{70%{box-shadow:0 0 0 8px rgba(79,163,106,0)}100%{box-shadow:0 0 0 0 rgba(79,163,106,0)}}
+.facts{list-style:none;margin:calc(10*var(--u)) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.facts li{
+  font:700 max(12px,calc(13*var(--u)))/1 var(--body);color:var(--ink);
+  background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:6px 11px;margin:0;
+}
+.hero-sub .facts li{font-family:var(--body)}
+.hero-sub .btn{padding:0 max(14px,calc(16*var(--u)));font-size:max(13px,calc(15*var(--u)))}
+.hero-sub .row{gap:8px}
+.hero-head{pointer-events:none}
+.hero-head .facts{max-width:calc(520*var(--u))}
+/* night kitchen */
+.hero[data-time=night] .hero-sub{background:rgba(58,34,25,.94);border-color:var(--cream);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.hero[data-time=night] .hero-sub p{color:#EADFCF}
+.hero[data-time=night] .hero-sub p b{color:var(--butter)}
+.hero[data-time=night] .open-pill{box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.hero[data-time=night] .hero .mark,.hero[data-time=night] .mark{background:linear-gradient(transparent 62%,rgba(255,227,168,.28) 62% 92%,transparent 92%)}
+@media(max-width:899px){
+  .hero-sub{width:auto;top:auto;margin:0 max(16px,env(safe-area-inset-left,0px)) 18px;padding:16px}
+  .hero-sub p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.open-pill i{animation:none}}

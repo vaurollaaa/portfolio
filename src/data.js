@@ -3,6 +3,7 @@ export const CATEGORIES = [
   { key: "mobile", label: "Mobile" },
   { key: "data", label: "Data & Analytics" },
   { key: "ai", label: "AI & ML" },
+  { key: "game", label: "Game Dev" },
 ];
 
 export const PROJECTS = [
@@ -193,6 +194,38 @@ export const PROJECTS = [
     links: { github: "https://github.com/vaurollaaa/ncgat-ecg-classification" },
   },
 
+  {
+    id: "no-caller-id",
+    cats: ["game"],
+    title: "No Caller ID",
+    tagline: "A first-person horror game that teaches scam awareness: answer the phone, verify before you trust.",
+    role: "Game Developer",
+    duration: "Sep – Dec 2026",
+    team: "Team Project",
+    problem:
+      "Phone and OTP scams work through pressure and urgency, and most awareness material is a list of tips that people forget. A game can make that pressure feel real, so the lesson sticks.",
+    solution:
+      "A Unity 6 first-person horror-thriller. You are the night-shift operator of a kiosk while calls keep ringing: some are real customers, some are scammers asking for passwords or OTP codes. For each call you give, verify, or hang up. Wrong choices cost a shield and the room reacts: the lights dim, the door opens, a silhouette moves closer. An end-of-night debrief lists every call and the red flags to take home.",
+    flow: ["Incoming call (dialogue + clickable red flags)", "Player choice: Give / Verify / Hang up", "PhoneCallManager (score, shields, debrief log)", "ShieldEnvironment (lights, door, silhouette, audio)", "End-of-night debrief"],
+    // image: "/assets/no-caller-id.jpg",   // add a gameplay screenshot to show it in the popup
+    highlights: [
+      "Three shields: each wrong choice removes one, and the room changes with the shields left.",
+      "Suspicious words in the caller's dialogue can be clicked as red flags: +3 for a real one, -1 for a wrong click.",
+      "Choosing Verify plays a call to the official number first, so the safe path is slower, like real life.",
+      "Dread without numbers: red vignette, camera shake and a heartbeat after a wrong choice, relief after a right one.",
+      "End-of-night debrief lists each call, your decision, and the red flags to remember.",
+      "Indonesian and English text switch; extra UI is built in code so scene files stay free of merge conflicts.",
+    ],
+    contribution: [
+      "Set up the kiosk scene and the call loop: ringing calls, game over and win states.",
+      "Wrote most of ShieldEnvironment: ceiling light dimming, flicker and blackouts, the door opening, the approaching silhouette, the anomaly sound and heartbeat, and the morning win scene with its sound.",
+      "Reworked the end-of-game result panel in HUDManager.",
+      "Made the shield icon and wrote the game text and localization strings.",
+    ],
+    stack: ["Unity 6", "C#", "URP", "Input System", "TextMesh Pro", "Git LFS", "GitHub"],
+    links: { github: "https://github.com/vaurollaaa/GameDev_NoCallerID" },
+  },
+
   /* ---------------- TEMPLATE (copy this block for a new project) ----------------
   {
     id: "my-project",                  // unique, no spaces
@@ -218,6 +251,7 @@ export const PROJECTS = [
 export const SKILLS = {
   data: ["Web & Software", "Building full-stack web apps with responsive interfaces, REST APIs, and SQL databases, using Git for version control and collaboration.", ["JavaScript", "HTML & CSS", "React.js", "Node.js / Express", "FastAPI", "SQL (PostgreSQL, MySQL)", "REST API & JWT", "Git & GitHub"]],
   ml: ["Mobile", "Developing native Android apps with Kotlin and Jetpack Compose, including offline-first data handling and MVVM architecture.", ["Kotlin", "Jetpack Compose", "Room & WorkManager", "Supabase", "ML Kit (OCR)"]],
+  game: ["Game Dev", "Building games in Unity with C#: first-person interaction, game-state logic, lighting, audio, and UI, developed with a team on Git.", ["Unity 6", "C#", "URP & lighting", "Game audio", "TextMesh Pro UI", "Git LFS"]],
   code: ["Data & AI", "Working with data through cleaning, exploratory analysis, statistical testing, predictive modeling, and computer vision.", ["Python", "R", "SQL", "Pandas & Scikit-learn", "PyTorch & YOLO", "EDA & statistics"]],
   people: ["People skills", "Communicating ideas, presenting findings, creating content, and working with teams, from campus events to a national program.", ["Communication", "Public speaking", "Content creation", "Pitching", "Collaboration", "Attention to detail"]],
 };
