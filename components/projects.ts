@@ -26,7 +26,7 @@ export function renderCards(): string {
       <div class="top"><span>Recipe No. ${String(i + 1).padStart(2, "0")}</span><span>${esc(cats)}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.tagline)}</p>
-      ${thumbs ? `<div class="thumbs${p.wideImages ? " wide" : ""}">${thumbs}</div>` : ""}
+      ${thumbs ? `<div class="thumbs${p.wideImages ? " wide" : ""}${p.heroImages ? " hero-shot" : ""}">${thumbs}</div>` : ""}
       ${metrics ? `<div class="metrics">${metrics}</div>` : ""}
       <div class="tags">${tags}</div>
       <div class="bot"><span>${foot}</span><button class="btn dark" data-project="${esc(p.id)}">View project details</button></div>
