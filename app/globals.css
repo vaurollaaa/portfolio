@@ -667,3 +667,11 @@ a.l2:hover{color:#FFB3B9}
   .hero-sub p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.open-pill i{animation:none}}
+/* project screenshots */
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.thumbs img{width:100%;height:auto;display:block}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;display:block}
+.gallery figcaption{font-size:12px;text-align:center;margin-top:6px}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
