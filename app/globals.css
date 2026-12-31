@@ -675,3 +675,8 @@ a.l2:hover{color:#FFB3B9}
 .gallery img{width:100%;height:auto;display:block}
 .gallery figcaption{font-size:12px;text-align:center;margin-top:6px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* landscape web screenshots: 2 x 2 */
+.thumbs.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thumbs.wide img{aspect-ratio:3/2;object-fit:cover;object-position:center top;border:2px solid var(--ink);border-radius:8px}
+.gallery.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.gallery.wide{grid-template-columns:1fr}}
