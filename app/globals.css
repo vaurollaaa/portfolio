@@ -684,3 +684,4 @@ a.l2:hover{color:#FFB3B9}
 .thumbs.hero-shot img{aspect-ratio:16/9;object-position:center}
 .thumbs.hero-shot img:first-child{grid-column:1/-1;aspect-ratio:5/2}
 .gallery.hero-shot figure:first-child{grid-column:1/-1}
+.thumbs.full-shot img{aspect-ratio:16/9;object-position:center}

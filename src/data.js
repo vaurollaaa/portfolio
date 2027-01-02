@@ -245,13 +245,30 @@ export const PROJECTS = [
     tagline: "A first-person horror game that teaches scam awareness: answer the phone, verify before you trust.",
     role: "Game Developer",
     duration: "Sep – Dec 2026",
-    team: "Team Project",
+    team: "Team of 4",
     problem:
       "Phone and OTP scams work through pressure and urgency, and most awareness material is a list of tips that people forget. A game can make that pressure feel real, so the lesson sticks.",
     solution:
-      "A Unity 6 first-person horror-thriller. You are the night-shift operator of a kiosk while calls keep ringing: some are real customers, some are scammers asking for passwords or OTP codes. For each call you give, verify, or hang up. Wrong choices cost a shield and the room reacts: the lights dim, the door opens, a silhouette moves closer. An end-of-night debrief lists every call and the red flags to take home.",
-    flow: ["Incoming call (dialogue + clickable red flags)", "Player choice: Give / Verify / Hang up", "PhoneCallManager (score, shields, debrief log)", "ShieldEnvironment (lights, door, silhouette, audio)", "End-of-night debrief"],
-    // image: "/assets/no-caller-id.jpg",   // add a gameplay screenshot to show it in the popup
+      "A Unity 6 first-person horror game set over three nights. You are the night guard at Kios Arunika, and every caller is a scam asking for a password, OTP, money or a code. For each call you give, verify, or hang up. Wrong choices cost a shield and the room reacts: the lights dim, the door opens, a silhouette moves closer. A night debrief lists your calls and the red flags to take home.",
+    userFlowLabel: "Game flow",
+    userFlow: [
+      "Start a new game, or continue from an unlocked night",
+      "Finish a short report at the computer before each call",
+      "Answer the phone and click suspicious words for bonus points",
+      "Choose Give (always wrong), Verify or Hang up (both safe)",
+      "See the verdict: score and a lesson, or lose one of three shields",
+      "Read the night debrief; Night 2 adds a courier office visit and Night 3 the CCTV",
+      "Survive Night 3 to win; losing all three shields is game over",
+    ],
+    flow: ["Phone call + red flags", "PhoneCallManager (choice, score, debrief log)", "GameState (night, shields, saved progress)", "ShieldEnvironment (lights, door, silhouette, audio)", "Result scene"],
+    wideImages: true,
+    fullShots: true,
+    images: [
+      { src: "https://github.com/vaurollaaa/GameDev_NoCallerID/raw/main/Docs/screenshots/menu.jpg", alt: "Main menu" },
+      { src: "https://github.com/vaurollaaa/GameDev_NoCallerID/raw/main/Docs/screenshots/night1-prize-draw.jpg", alt: "Night 1: prize draw call with red flags" },
+      { src: "https://github.com/vaurollaaa/GameDev_NoCallerID/raw/main/Docs/screenshots/night3-cctv.jpg", alt: "Night 3: CCTV" },
+      { src: "https://github.com/vaurollaaa/GameDev_NoCallerID/raw/main/Docs/screenshots/jump-scare.jpg", alt: "Jump scare after a wrong choice" },
+    ],
     highlights: [
       "Three shields: each wrong choice removes one, and the room changes with the shields left.",
       "Suspicious words in the caller's dialogue can be clicked as red flags: +3 for a real one, -1 for a wrong click.",
